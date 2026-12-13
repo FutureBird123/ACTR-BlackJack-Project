@@ -66,7 +66,7 @@ models/
   curiosity/    Models HC, HC_nc, H2C (Model H / H2 with Continue/Stop)
 harness/        Lisp code that runs the games and writes one CSV row per game or hand
 experiments/    One folder per step: predictions, results, run instructions, analysis
-figures/        Figures 1-9 and the scripts that draw them
+figures/        Figures 1-8 and the scripts that draw them
 ```
 
 ### Models
