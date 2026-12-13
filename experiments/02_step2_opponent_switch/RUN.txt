@@ -1,0 +1,61 @@
+STEP 2: AN OPPONENT THAT CHANGES
+================================
+
+Read PREDICTIONS.txt first. It was written before any Step 2 run.
+
+What is new
+-----------
+harness/play.lisp now accepts two opponents joined by ">".
+  "default>reckless"  default plays the first half of the game, reckless the rest.
+With 200 hands, the switch comes at hand 101. The opponent column in the CSV
+shows who played each hand. Everything else is the same as in Step 1, and
+single names ("reckless") still work as before.
+
+Design
+------
+Games are 200 hands long.
+  CvsDefaultToReckless   default for hands 1-100, reckless for hands 101-200
+  CvsRecklessToDefault   reckless for hands 1-100, default for hands 101-200
+  CvsDefaultOnly         default all game     (control)
+  CvsRecklessOnly        reckless all game    (control)
+After the switch, each switched run is compared with the control that played
+the new opponent all game, at the same hand numbers (101-200).
+Same for D, U and U0.
+
+How to run (in the ACT-R Lisp prompt)
+-------------------------------------
+  (load "onehit.lisp")
+  (load "harness/play.lisp")
+  (load "models/ModelC.lisp")
+  (run-games "C" "default>reckless" 500 "CvsDefaultToReckless.csv" 200)
+  (run-games "C" "reckless"         500 "CvsRecklessOnly.csv"      200)
+
+The last number (200) is the number of hands per game. Do not forget it, or the
+game is 100 hands long and the switch comes at hand 51.
+Each run takes about twice as long as a Step 1 run.
+
+Checking your runs in Google Sheets
+-----------------------------------
+Columns are the same as in Step 1 (A variant, B opponent, C game, D hand, ...
+K action, N outcome). Add one column in each tab:
+  R1 block,  R2:  =ARRAYFORMULA(IF(D2:D="","",INT((D2:D-1)/10)+1))
+Block 11 = hands 101-110, block 20 = hands 191-200.
+
+Then a small table (in a new tab), blocks 11 to 20 in column A:
+  hit rate, switched   =COUNTIFS(CvsDefaultToReckless!R:R,A2,CvsDefaultToReckless!K:K,"h")/5000
+  hit rate, control    =COUNTIFS(CvsRecklessOnly!R:R,A2,CvsRecklessOnly!K:K,"h")/5000
+  gap                  = switched - control
+(5000 = 500 games x 10 hands in a block.)
+A gap above 0 means the switched model still hits more than a model that has
+played reckless all along: it has not finished adapting.
+
+What you should get (C, 500 games, so allow about +/- 0.02 per block)
+--------------------------------------------------------------------
+  hit-rate gap, hands 101-110    about +0.08   (switched hits 8 points more)
+  hit-rate gap, hands 191-200    about +0.04
+  average gap, hands 101-200     about +0.06
+  win rate hands 101-200: switched about 0.546, control about 0.555
+
+Analysis script
+---------------
+python analysis/step2.py <folder with your csv files>

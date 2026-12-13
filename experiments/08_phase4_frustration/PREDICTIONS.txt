@@ -1,0 +1,40 @@
+PHASE 4 PREDICTIONS  (written 9 December 2026, before the main runs)
+
+Question: can an emotion (frustration) help the model re-adapt after the opponent changes?
+
+Frustration: F = max(0, recent loss rate - usual loss rate), updated after every hand
+(recent ~ last 5 hands, usual ~ last 50). Losing more than usual -> frustrated.
+F changes ONE parameter for the next hand: value = base x (1 + 5F)
+(F = 0.2 doubles it). Three versions of Model H, one parameter each:
+  H_egs    utility noise  (:egs, base 1)    more random choice between rules: the original
+                                            "frustration breaks habits" idea
+  H_ans    memory noise   (:ans, base .2)   recall less tied to the strongest old memories
+  H_alpha  learning rate  (:alpha, base .2) rules' utilities update faster after losses
+plus H with no emotion (same harness). Phase 3 design: 400 hands, switch at hand 201
+(cautious>reckless, reckless>cautious), and no-switch controls. 200 games each.
+Run before writing this: one 400-hand game to check the harness.
+
+Expected frustration: losing streaks give short bursts in every game (mean F about 0.06);
+switching to cautious (loss rate 0.46 -> 0.57) adds a lasting rise of about 0.1 for about
+50 hands. Switching to reckless lowers losses, so little extra frustration.
+
+P1  Asymmetry: any benefit of emotion appears after reckless>cautious (where the switch
+    frustrates) and not after cautious>reckless.
+P2  Adaptation after reckless>cautious (Phase 3 measure: change in hit rate at 12-16 from
+    hands 101-200 to 301-400) is larger than in H without emotion for H_ans and H_alpha
+    (by at least 0.02). H_egs: no clear benefit (Phase 3 showed habits are not what holds
+    the model back).
+P3  In stable play (no-switch controls), emotion costs little: same-card win within 0.01
+    of H without emotion for all three versions.
+P4  Habit share: H_egs higher than H (Phase 2: more utility noise, :egs 2, raised habit
+    share from 0.30 to 0.35); H_alpha slightly higher; H_ans unchanged.
+
+ADDENDUM (written after the main runs, before the control runs)
+Main runs showed H_alpha adapts more than H in BOTH directions (+0.023, z 2.1; +0.035, z 3.1)
+and H_egs +0.020 (z 1.8) after reckless>cautious only. Is it the TIMING of frustration or just
+a higher average parameter? Controls: Model H with the parameter fixed at the average value
+the emotion versions used: :alpha .26 (H_alpha averaged 0.25-0.27) and :egs 1.3 (H_egs 1.23-1.37).
+P5  Timing matters for :alpha: fixed .26 adapts less than H_alpha by at least 0.015 in both
+    directions (Phase 3: fixed .5 adapted about as much as H_alpha does here, so a fixed .26
+    should fall between H and H_alpha).
+P6  :egs fixed at 1.3 adapts about as much as H_egs (the H_egs effect was weak anyway).

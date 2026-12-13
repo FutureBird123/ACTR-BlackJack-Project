@@ -1,0 +1,33 @@
+STEP 2 PREDICTIONS -- written 22 Nov 2026, before any Step 2 run
+==================================================================
+
+Design
+  200-hand games. Opponent switches at hand 101.
+  Schedules: default>reckless, reckless>default.
+  Controls:  default only, reckless only (200 hands, no switch).
+  Models:    C, D, U, U0. 2 x 500 games each.
+  Measures:  hit rate and win rate in 10-hand blocks after the switch,
+             compared with the control that played the new opponent all game
+             (same hand numbers, 101-200).
+
+What Step 1 tells us to expect
+  Best play hits on 61% of hands vs default and 39% vs reckless.
+  Step 1 C hit rate: 57.6 per 100 vs default, 47.3 vs reckless.
+  So after default>reckless, C should hit about 10 points less; the reverse
+  after reckless>default.
+
+Predictions
+  P1. Every model moves its hit rate towards the new opponent's control,
+      but slowly: after default>reckless, C still hits more than the
+      reckless-only control in hands 101-130 (old "h" lessons still get
+      retrieved; base-level activation decays only slowly with :bll .5).
+  P2. Adaptation is not complete by hand 200 for at least one direction:
+      the switched model's hit rate in hands 191-200 still differs from the
+      control by more than 2 SE.
+  P3. Win rate after the switch is below the control while the hit rate is
+      off (same direction as P1), and the gap shrinks with the hit-rate gap.
+  P4. U and U0 adapt at the same speed (no detectable difference). The two
+      bust productions are only about a quarter of all lessons, so utility
+      learning should not change how fast the model's memory turns over.
+
+No prediction for C vs D speed.

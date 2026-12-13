@@ -1,0 +1,25 @@
+MODEL C+ PREDICTIONS -- written 24 Nov 2026, before the main C+ runs
+====================================================================
+
+Already seen (load test, 100 games vs reckless, so NOT a prediction):
+  C+ won 0.558 and hit 39 times per game (C over 1,000 games: 0.545, 47.3 hits).
+
+The model
+  C+ = Model C with two extra conditions on the "hit and won" lesson: store "h"
+  only if staying would have lost (opponent did not bust, and its total was at
+  least the model's two-card total). Nothing else changes.
+
+Design
+  Same as Step 1: C+ against cautious, default, aggressive, reckless,
+  2 x 500 games of 100 hands. Compared with C from Step 1 (1,000 games).
+
+Step 1 tells us how many "hit and won" lessons C stores that were uninformative
+(staying would have won too): cautious 31%, default 40%, aggressive 54%, reckless 71%.
+
+Predictions
+  P1. C+ wins more than C against every opponent.
+  P2. The gain grows with the share of uninformative lessons C was storing:
+      smallest against cautious, largest against reckless.
+  P3. Against reckless, C+ is no longer below always-stay (0.559): its win rate
+      is within 2 SE of 0.559 or above it.
+  P4. C+ hits less than C against every opponent (it stores fewer "hit" lessons).

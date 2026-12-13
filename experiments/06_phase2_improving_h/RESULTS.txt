@@ -1,0 +1,31 @@
+PHASE 2 RESULTS (200 games x 300 hands; late = hands 201-300)
+Main measure "vs stay": late win rate minus what always staying would have won on the SAME
+cards (removes card luck; SE about 0.003-0.005).
+
+                 cautious  default  aggressive  reckless   habit share, hands 291-300
+  C               +0.083    +0.055    +0.028     -0.003     0
+  H               +0.095    +0.065    +0.030     -0.017     0.30
+  H-nc            +0.084    +0.046    +0.010     -0.017     0
+  H2              +0.086    +0.052    +0.026     -0.015     0.03-0.05
+  H2-nc           +0.082    +0.055    +0.021     -0.015     0
+  H (alpha .5)    +0.087       -         -       -0.006     0.45-0.49
+  H (egs .5)      +0.076       -         -       -0.014     0.26-0.30
+  H (egs 2)       +0.095       -         -       -0.016     0.35
+
+1. H2 (memory by total + opponent card) does not help: about 40 rules per game but they
+   decide only 3-5% of hands (each total+card cue is rare), and 70% of decisions use a
+   memory with a different total. H2 is not better than H against reckless (+0.002) and
+   slightly worse overall (pooled -0.006, z -2.1). Drop H2.
+2. Habits DO help Model H a little, once card luck is removed: H minus H-nc = +0.011
+   cautious, +0.019 default, +0.020 aggressive, 0.000 reckless; pooled +0.012 (SE 0.004,
+   z 3.5). (Phase 1 raw win rates hid this.) In H2, where habits are rare, there is no
+   effect (pooled +0.001).
+3. The ~30% habit share is a speed limit, not a ceiling: faster utility learning (alpha .5)
+   gives 45-49% by the end; more noise (egs 2) gives 35%; less noise (egs .5) no change.
+   Win rates barely change with these settings (one difference beyond 2 SE: egs .5 against
+   cautious, -0.019, z -2.6, treat as tentative).
+4. Nothing beats always-stay against reckless. Model C comes closest (-0.003).
+
+Predictions: P1 met (H2 habits 3-5%); P2 not met (no gain from the opponent card);
+P3 met; P4 not met as written (egs .5 no higher, egs 2 higher not lower; alpha .5 faster
+AND higher); P5 met.

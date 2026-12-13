@@ -1,0 +1,25 @@
+STEP 3 PREDICTIONS -- written 23 Nov 2026, before the main Step 3 runs
+======================================================================
+
+Already seen in the harness tests (so NOT predictions):
+  C vs default rule 0.378 (Step 1: 0.381); C vs C 0.456 / 0.454 (symmetric);
+  C vs D, 200 games: C 0.479, D 0.434.
+
+Design
+  Round robin of B, C, D, U, U0, including each model against itself:
+  15 pairings, 2 x 500 games of 100 hands. Both models learn at the same time.
+
+Predictions
+  P1. Self-play is symmetric for every model (the two seats differ by less
+      than 2 SE).
+  P2. B hits on about 90% of hands and busts often, so it behaves like the
+      reckless opponent in Step 1. Against B, every other model wins more than
+      against the default rule, and C's lead over D is small (under 1 point),
+      as it was against reckless.
+  P3. Against each opponent model other than B, C has the highest win rate of
+      the five models and B the lowest.
+  P4. U shows win-stay, lose-shift on its bust choice in every pairing
+      (repeat rate about 0.75); U0 stays near 0.50.
+
+No prediction for how a model's hit rate changes when its opponent is also
+learning.

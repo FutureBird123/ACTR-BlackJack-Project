@@ -1,0 +1,27 @@
+PHASE 2 PREDICTIONS  (written 7 December 2026, before the main runs)
+
+Goal: improve Model H before the opponent-switch tests.
+  (a) Model H2: memory searched by total AND the opponent's face-up card, so habits can be
+      "total 15 and opponent shows 10 -> hit". Control H2-nc: compilation off.
+  (b) What holds H's habit share at ~30%? Model H with :egs .5, :egs 2, :alpha .5.
+
+Run before writing this: one H2 game (300 hands, reckless): 38 compiled rules, 4 habit
+decisions of the last ~300; 60% of decisions used a memory with a different total.
+
+Design: 200 games x 300 hands. H2 and H2-nc against all four opponents; the three H
+variants against cautious and reckless. Late = hands 201-300.
+New main measure (removes card luck): model's late win rate minus the win rate that
+always staying would have had on the same cards ("vs stay").
+
+P1  H2's habit share is lower than H's throughout (each total+card cue repeats ~10x less
+    often): below 15% in hands 291-300.
+P2  H2 and H2-nc do better than H and H-nc against reckless (the opponent's card is
+    back in memory): late "vs stay" at least 0.01 higher than H's. Against the other
+    opponents, H2 within 0.01 of H.
+P3  H2 vs H2-nc: no win-rate difference beyond 0.01 (habits copy memory, as in Phase 1).
+P4  Habit share depends on exploration noise: :egs .5 gives a HIGHER share than :egs 1
+    (the better of two near-equal rules wins more consistently, and the habit is slightly
+    better because it is rewarded a little sooner), :egs 2 a LOWER share.
+    :alpha .5 makes habits form faster (higher share at hands 91-100) but levels off at a
+    similar share by hands 291-300 (within 0.05 of H).
+P5  None of the variants beats always-stay against reckless ("vs stay" stays below 0).

@@ -1,0 +1,37 @@
+PHASE 3 PREDICTIONS  (written 7 December 2026, before the main runs)
+
+Question: do habits slow re-adaptation when the opponent changes? (Habits that keep firing
+after they stop paying off are the classic sign of a habit.)
+
+Design: 400-hand games, opponent switches at hand 201.
+  Switch schedules: cautious>reckless and reckless>cautious.
+  Controls: the same model playing the NEW opponent for all 400 hands (what "adapted"
+  looks like at the same point in the game).
+  Models: H (alpha .2), H_alpha0.5 (more habits), H_nc (compilation off: no habits).
+  200 games per condition (12 conditions). Run before writing this: a 2-game check of the
+  harness only.
+
+Measures (hands 201-400, in 20-hand blocks):
+  - hit rate at totals 12-16, and "still missing" = (switched - control) / (pre-switch
+    level - control), with the pre-switch level from hands 181-200 of the switched run.
+    100% = no change since the switch, 0% = fully adapted.
+  - old habits: share of decisions made by rules that existed before the switch, and
+    their hit rate at 12-16
+  - same-card win ("vs stay"): win rate minus what always staying would have won on the
+    same cards; switched minus control
+  - u_start: utility of the memory-search rule (start-total)
+
+P1 (main)  Habits slow re-adaptation. Averaged over hands 201-400, "still missing" is
+           higher for H than for H_nc, and higher for H_alpha0.5 than for H.
+P2 (asymmetry, from how ACT-R sets habit utilities) The slowdown is larger after
+           reckless>cautious than after cautious>reckless. Reason: a new rule's utility
+           is pulled toward start-total's utility. Against reckless the model wins more,
+           so start-total's utility is high. After switching to cautious, start-total's
+           utility falls, the old habits (learned under reckless) are left with higher
+           utility, and they fire MORE. After cautious>reckless the opposite happens:
+           start-total's utility rises above the old habits and they fire LESS.
+           So: habit share rises after reckless>cautious and falls after cautious>reckless.
+P3         Old habits keep their pre-switch action: their hit rate at 12-16 in hands
+           301-400 is within 0.10 of their hit rate in hands 181-200.
+P4         Cost in wins: in hands 201-400, H's same-card win falls further below its
+           control than H_nc's does (by at least 0.01), at least for reckless>cautious.

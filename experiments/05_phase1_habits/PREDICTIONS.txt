@@ -1,0 +1,30 @@
+PHASE 1 PREDICTIONS  (written 6 December 2026, before the main runs)
+
+What was run before writing this:
+  - a 1-game probe (to check that compilation happens and what the new rules look like)
+  - a pilot: Model H and Model H-nc, 100 games x 100 hands, default opponent only.
+    Pilot results: win H 0.385 (SE .007), H-nc 0.384 (SE .007); habit share rose from
+    1% (hands 1-10) to 16% (hands 91-100); strongest habit "total 20 -> stay".
+
+Main runs: Models H, H-nc (same model, compilation off) and C, each against cautious,
+default, aggressive and reckless; 200 games of 300 hands each.
+"Late" = hands 201-300.  Habit share = share of hands decided by a compiled rule.
+
+P1  Habit share in H rises across the game against every opponent and is above 40% in
+    hands 291-300. H-nc and C: 0% by construction.
+P2  The first and strongest habits are at totals where one action is clearly better
+    whatever the opponent: high totals (19-21) -> stay and low totals (<= 11) -> hit.
+P3  Opponent dependence (Prof. Morita's target): in late hands, H's hit rate at totals
+    12-16 is lower against reckless than against cautious, and the habits formed at
+    those totals differ in the same direction (more "stay" habits against reckless,
+    more "hit" habits against cautious).
+P4  Habits copy what memory already does, so H's late hit rate by total is close to
+    H-nc's (within 0.10 at each total from 12 to 18).
+P5  Win rates: H within 0.01 of H-nc against every opponent (habits make decisions
+    automatic but not better). Uncertain: H could gain slightly against reckless,
+    where staying is rewarded consistently.
+P6  Success criteria from the report (Section 14), applied to late hands:
+      reckless: H win rate >= 0.557 (Model A, always stay)   -- predicted NOT met
+      cautious: H win rate > C's late win rate              -- predicted NOT met
+      total 20: H hit rate < 0.23                            -- predicted met (pilot 0.28 at hands 51-100,
+                                                                falling as the stay habit grows)

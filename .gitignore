@@ -1,0 +1,17 @@
+# Lisp compiled files and saved images
+*.fasl
+*.lx64fsl
+*.wx64fsl
+*.dx64fsl
+*.core
+
+# Raw simulation output (large; regenerate with the RUN files)
+*vs[A-Z]*.csv
+probe*.csv
+look.csv
+
+# Python and system files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

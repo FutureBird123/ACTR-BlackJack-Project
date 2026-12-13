@@ -1,0 +1,59 @@
+PHASE 1: HABIT LEARNING (MODEL H) -- HOW TO RUN IT YOURSELF
+
+Files in this folder
+  models/ModelH.lisp        the habit model (Model C changed so it can learn rules)
+  models/ModelH_nc.lisp     control: identical, but compilation switched off (:epl nil)
+  models/ModelC.lisp        Model C, unchanged (same file as before)
+  harness/play-h.lisp       the play.lisp you know, plus 4 habit columns
+  PREDICTIONS.txt           written before the main runs
+  analysis/phase1.py        the analysis (makes the summary tables)
+  results/                  summary CSVs
+
+Steps (in your ACT-R Lisp window; use full paths with forward slashes, as before)
+
+ 1. Load the game:                 (load "C:/.../tutorial/lisp/onehit.lisp")
+ 2. Load the Phase 1 harness:      (load "C:/.../phase1/harness/play-h.lisp")
+    Check it loaded:               (fboundp 'run-games-h)   -> should print #<FUNCTION RUN-GAMES-H>
+ 3. Load ONE model file:           (load "C:/.../phase1/models/ModelH.lisp")
+ 4. Run (the last number is the hands per game; Phase 1 uses 300):
+      (run-games-h "H" "reckless" 50 "HvsReckless.csv" 300)
+ 5. Load the next model and run again, for example:
+      (load "C:/.../phase1/models/ModelH_nc.lisp")
+      (run-games-h "H_nc" "reckless" 50 "H_ncvsReckless.csv" 300)
+      (load "C:/.../phase1/models/ModelC.lisp")
+      (run-games-h "C" "reckless" 50 "CvsReckless.csv" 300)
+ 6. Repeat for "cautious" (and "default", "aggressive" if you have time).
+    50 games is enough for a check; 200 games is the full set.
+    Remember: run-games-h ADDS to an existing file, so use a new file name each time.
+
+ 7. To see the habits one game created (after a run, or after one game):
+      (run-games-h "H" "reckless" 1 "look.csv" 300)
+      (show-compiled)
+    Each rule looks like:
+      (P PRODUCTION3 "START-TOTAL & REMEMBER-TOTAL - IMAGINAL-CHUNK0-3"
+         =GOAL> STATE START  MSTART 16   ==>   +MANUAL> PRESS-KEY "s" ...)
+    i.e. "when my starting total is 16, press s" -- no memory search needed.
+    u= is the rule's current utility; rules with low utility rarely fire.
+
+New CSV columns (Sheets letters)
+  A variant  B opponent  C game  D hand  E mc1  F mc2  G card3  H mstart  I ostart
+  J otot  K action  L failed  M mresult  N outcome  O lesson
+  P decider  Q habit  R n_new  S fired
+    decider  the production that pressed the key (remember-total, remember-near,
+             cant-remember-game, remember-game for Model C, or productionN = a habit)
+    habit    1 if a compiled rule (habit) pressed the key
+    n_new    how many compiled rules the model has after this hand
+    fired    every production that fired this hand
+
+Checking in Google Sheets
+  Habit share in a 10-hand block: add a column  block = INT((D2-1)/10)+1
+    then  =AVERAGEIFS(Q:Q, block_column, 1)  for block 1, and so on to block 30.
+  Late win rate (hands 201-300):
+    =COUNTIFS(D:D,">200",N:N,"win") / COUNTIFS(D:D,">200")
+  Late hit rate at total 15:
+    =COUNTIFS(D:D,">200",H:H,15,K:K,"h") / COUNTIFS(D:D,">200",H:H,15)
+  Share of late decisions at total 15 made by a habit:
+    =COUNTIFS(D:D,">200",H:H,15,Q:Q,1) / COUNTIFS(D:D,">200",H:H,15)
+
+What to expect (full runs, 200 games): see results/phase1_summary.csv.
+With 50 games, win rates should be within about +-0.01 of the full set.

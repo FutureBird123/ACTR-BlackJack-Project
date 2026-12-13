@@ -1,0 +1,42 @@
+STEP C3 RESULTS (200 games per condition; Stop utility -2; Part A capped at 300 hands)
+
+PART A: LEVELS OF THINKING
+                       mean hands played (share quitting before 50)    curiosity rewards
+                       default          cautious                       per 100 hands
+  HC_nc (no patterns)  130 (0.27)       175 (0.17)                      0
+  HC   none            134 (0.30)       170 (0.21)                      0
+  HC   curiosity 18    189 (0.07)       217 (0.07)                      5.8-6.6
+  H2C  none            135 (0.31)       146 (0.28)                      0
+  H2C  curiosity 18    185 (0.16)       228 (0.13)                      13.1-13.2
+  (curiosity 12 in c3_partA.csv)
+
+1. Pattern discovery: H2C (memory by total + opponent card) finds about twice as many new
+   rules per hand as HC and keeps finding them: 14.6 new rules per 100 hands in hands
+   101-200, against HC's 3.1 (HC's novelty runs out early, H2C's does not).
+2. Persistence gain from curiosity 18: HC +55 (default, z 5.5) and +47 (cautious, z 4.5);
+   H2C +50 (default, z 4.5) and +82 (cautious, z 7.6). H2C's gain is larger against
+   cautious (+34, z 2.3) but not against default (-5, z -0.4); pooled +15 (z 1.4).
+3. The lowest level cannot be curious (no compilation, 0 rewards) and plays as long as
+   plain HC (130 vs 134; 175 vs 170).
+4. Play quality is unchanged by curiosity at every level: same-card win within 0.008.
+   H2C without curiosity quits sooner against cautious than HC (146 vs 170): it plays
+   slightly worse (win 0.41 vs 0.44). With curiosity it plays longest of all (228).
+   (Raw win rates over played hands rise slightly with curiosity only because longer
+   games include more late, better-played hands.)
+So Nagashima's persistence result carries over at every level that can discover patterns;
+his performance result (curiosity helps high-level models play better) does not.
+
+PART B: OPPONENT SWITCH AT HAND 201
+B1 (no quitting, Model H, 400 hands). New rules per 50 hands keep falling through the
+   switch: 1.2-1.5 (hands 151-200) -> 0.9 (201-250) -> 0.4-0.8 later. No renewed novelty:
+   memory does not re-adapt after a switch (Phase 3), so new total->action pairs rarely
+   appear, and curiosity has nothing to reward. Curiosity 18 slightly lowered adaptation
+   (-0.016 in both directions, pooled z -2.0; tentative).
+B2 (quitting, reckless>cautious, 400-hand cap). The switch makes the model quit: among
+   games still running, the quit rate rises from 6% (hands 151-200) to 19% (hands
+   201-250) without curiosity. Curiosity 18 reduced it only slightly (hands 201-300:
+   31% vs 36% of games alive at hand 200, z -1.0).
+
+Predictions: P1 met. P2 partly (larger gain against cautious only; curiosity does last
+longer). P3 met. P4 met. P5 not met (no renewed novelty). P6 met (within 0.02, though in
+the negative direction). P7 not met (no reliable reduction in post-switch quitting).

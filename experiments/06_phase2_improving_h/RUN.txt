@@ -1,0 +1,17 @@
+PHASE 2 -- HOW TO RUN IT YOURSELF
+Same steps as Phase 1 (see Phase 1 RUN.txt); the harness file is identical (play-h.lisp).
+Models in models/: ModelH2.lisp, ModelH2_nc.lisp, ModelH_alpha0.5.lisp, ModelH_egs0.5.lisp,
+ModelH_egs2.lisp (copies of Model H with one sgp line changed).
+
+Suggested check (about 50 games each):
+  (load ".../phase2/models/ModelH2.lisp")
+  (run-games-h "H2" "reckless" 50 "H2vsReckless.csv" 300)
+  (show-compiled)        ; rules now test MSTART and OC1, e.g. MSTART 20 OC1 4 ==> "s"
+  (load ".../phase2/models/ModelH_alpha0.5.lisp")
+  (run-games-h "H_alpha0.5" "reckless" 50 "H_alpha0.5vsReckless.csv" 300)
+
+New Sheets check: "vs stay" (removes card luck)
+  T2: =IF(OR(J2>21,H2>J2),1,0)          would staying have won this hand?
+  vs stay, late: =COUNTIFS(D:D,">200",N:N,"win")/COUNTIFS(D:D,">200") - AVERAGEIFS(T:T,D:D,">200")
+Expected with 50 games (+-0.02): H2 vs reckless about -0.015; H_alpha0.5 vs reckless about -0.006.
+Habit share, hands 291-300: =AVERAGEIFS(Q:Q,D:D,">290")  -> H2 about 0.04; H_alpha0.5 about 0.45.

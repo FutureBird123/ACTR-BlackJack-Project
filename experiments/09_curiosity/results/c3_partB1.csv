@@ -1,0 +1,5 @@
+variant,schedule,adaptation,se,curiosity_per_game,new_rules_1-50,new_rules_51-100,new_rules_101-150,new_rules_151-200,new_rules_201-250,new_rules_251-300,new_rules_301-350,new_rules_351-400
+H,CautiousToReckless,0.0112,0.008,0.0,7.46,3.1,1.74,1.23,0.92,0.83,0.76,0.5
+H,RecklessToCautious,0.0235,0.0078,0.0,7.96,3.72,2.12,1.46,0.88,0.61,0.42,0.42
+H_c18,CautiousToReckless,-0.0049,0.0074,16.28,7.33,3.14,1.86,1.14,0.98,0.72,0.63,0.47
+H_c18,RecklessToCautious,0.0083,0.0074,17.37,7.84,3.75,2.12,1.36,0.86,0.68,0.44,0.33

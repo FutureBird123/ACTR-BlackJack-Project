@@ -1,0 +1,40 @@
+PHASE 4 RESULTS: FRUSTRATION (400-hand games, opponent switch at hand 201)
+
+Frustration F = max(0, recent loss rate [~5 hands] - usual loss rate [~50 hands]);
+one parameter for the next hand = base x (1 + 5F).
+
+1. The signal behaves as intended: mean F 0.055-0.06 in stable play (losing streaks);
+   after reckless>cautious it rises to about 0.10 for ~50 hands; after cautious>reckless it
+   falls to about 0.035.
+
+2. Adaptation (change in hit rate at 12-16 toward the new opponent, hands 101-200 -> 301-400)
+                                  cautious>reckless   reckless>cautious
+   H, no emotion (200 games)       +0.012 (0.008)      +0.013 (0.007)
+   H_egs  (frustration -> :egs)    +0.004 (0.007)      +0.033 (0.009)
+   H_ans  (frustration -> :ans)    +0.009 (0.008)      +0.022 (0.008)
+   H_alpha (frustration -> :alpha, 600 games)  +0.027 (0.005)   +0.029 (0.005)
+   fixed :alpha .26 (600 games)    +0.013 (0.004)      +0.034 (0.005)
+   fixed :egs 1.3 (200 games)      +0.022 (0.008)      +0.030 (0.008)
+
+   Only the learning-rate version helps reliably: H_alpha minus H about +0.016 (pooled z ~2.5).
+   :egs and :ans versions: no reliable effect (pooled +0.006, z 0.8; +0.003, z 0.4).
+
+3. Timing does not matter (the key test): H_alpha minus fixed :alpha .26 (the same average
+   learning rate) = +0.014 (z 2.3) after cautious>reckless, -0.005 (z -0.7) after
+   reckless>cautious; pooled +0.005 (SE 0.005, z 1.0). Same for :egs: emotion minus fixed
+   1.3 pooled -0.008 (z -1.0). Frustration helps only because it raises the average
+   learning rate.
+   (The first 200 H_alpha games looked stronger, +0.035/+0.048; the 400 extra games gave
+   +0.023/+0.020, so the first estimate was partly luck.)
+
+4. No cost in stable play: same-card win in the no-switch games (hands 201-400) within 0.01
+   of H for all three versions. Habit share at the end is a little higher with all three
+   (0.30-0.33 / 0.43-0.44 vs 0.28 / 0.38).
+
+Why timing doesn't help here: the frustration signal is mostly noise. Ordinary losing
+streaks give F around 0.06, and the switch to cautious adds only ~0.04 for ~50 hands (the
+loss rate changes by only 11 points), so most frustration is not about the switch.
+
+Predictions: P1 not met (no asymmetry). P2 partly (:alpha yes; :ans no; :egs no, as
+predicted). P3 met. P4 met for :egs and :alpha, not :ans (habits rose there too).
+P5 not met (timing adds nothing reliable). P6 met.

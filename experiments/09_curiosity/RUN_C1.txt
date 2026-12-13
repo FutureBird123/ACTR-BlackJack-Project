@@ -1,0 +1,18 @@
+STEP C1 -- HOW TO RUN IT YOURSELF
+Files: harness/curiosity.lisp (the mechanism), harness/play-c.lisp (loads curiosity.lisp
+itself; both must be in the same folder), models/ModelH.lisp (unchanged Model H).
+
+  (load ".../onehit.lisp")
+  (load ".../curiosity/harness/play-c.lisp")
+  (load ".../curiosity/models/ModelH.lisp")
+  (run-games-c "H_c18" "default" 50 "H_c18vsDefault.csv" 300 18)
+  (run-games-c "H" "default" 50 "HvsDefault.csv" 300 nil)        ; no curiosity
+A warning "redefining ... INITIALIZE-UTILITY-FOR-COMPILED-PRODUCTION" is expected.
+
+New columns: U curious (curiosity rewards this hand), V u_remember, W fired.
+(T u_start, S old_habit as before.)
+Checks in Sheets:
+  curiosity rewards per game:  =SUM(U:U)/50          about 15
+  equals new rules:            =AVERAGEIFS(R:R,D:D,300)   (n_new at the last hand) about 15
+  start-total utility, hands 1-100: =AVERAGEIFS(T:T,D:D,"<=100")
+     H about 6.8, H_c18 about 8.3 (default opponent)

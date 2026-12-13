@@ -1,0 +1,107 @@
+;;; play-h3.lisp -- play-h.lisp plus two columns for Phase 3 (opponent switch).
+;;;   old_habit  1 if the key was pressed by a compiled rule that already existed when
+;;;              the second half of the game began (the switch point, hand HANDS/2 + 1)
+;;;   u_start    utility of start-total (the memory-search rule) after the hand
+;;; The snapshot is taken at the same hand in no-switch games, so they can be compared.
+;;;
+;;; Load order:  onehit.lisp, then this file, then a model file.
+;;; Example:     (run-games-h "H" "reckless" 500 "HvsReckless.csv")
+;;;              (run-games-h "H" "default>reckless" 500 "HvsDefaultToReckless.csv" 200)
+;;;
+;;; Extra columns compared with play.lisp:
+;;;   decider   the production that pressed the key this hand (start-* rules
+;;;             retrieve first, so the decider is the rule that used the memory,
+;;;             or a compiled rule that pressed the key directly)
+;;;   habit     1 if the decider is a compiled (learned) production, else 0
+;;;   n_new     number of compiled productions the model has at the end of the hand
+;;;   fired     every production that fired this hand, in order, joined with |
+
+(defvar *model-cards* nil)
+(defun logged-deck ()
+  (let ((c (regular-deck))) (push c *model-cards*) c))
+
+(defun set-opponent (name)
+  (setf *deck1* 'logged-deck *deck2* 'regular-deck *opponent-feedback* nil)
+  (cond ((equal name "cautious")   (setf *opponent-rule* 'fixed-threshold *opponent-threshold* 13))
+        ((equal name "default")    (setf *opponent-rule* 'fixed-threshold *opponent-threshold* 15))
+        ((equal name "aggressive") (setf *opponent-rule* 'fixed-threshold *opponent-threshold* 17))
+        ((equal name "reckless")   (setf *opponent-rule* 'always-hit))
+        (t (error "Unknown opponent ~s" name))))
+
+(defvar *fired* nil)
+(defvar *pre-switch* nil "Compiled rules that existed at the switch point.")
+(defvar *original* nil "Productions written in the model file (captured after each reset).")
+(defun note-production (name) (push name *fired*))
+(defun fired-p (name) (member name *fired*))
+(defun note-start (x) (declare (ignore x)) nil)
+(defun note-act (x)   (declare (ignore x)) nil)
+(defun note-bust (x)  (declare (ignore x)) nil)
+
+(defun compiled-p (p) (not (member p *original*)))
+
+(defun lesson ()
+  (let ((p (find-if (lambda (n) (search "RESULTS-" (symbol-name n))) *fired*)))
+    (if p (string-downcase (symbol-name p)) "")))
+
+(defun decider ()
+  "The production that pressed the key: the first production of the hand that is not
+a start-* rule (those only ask memory), not cant-remember and not a results/clear rule."
+  (let ((p (find-if (lambda (n)
+                      (let ((s (symbol-name n)))
+                        (not (or (and (>= (length s) 5) (string= (subseq s 0 5) "START"))
+                                 (search "RESULTS-" s) (search "CLEAR-" s)))))
+                    (reverse *fired*))))
+    (if p (string-downcase (symbol-name p)) "")))
+
+(defun goal-slot (slot) (chunk-slot-value-fct (buffer-read 'goal) slot))
+(defun outcome (tally)
+  (cond ((= (first tally) 1) "win") ((= (third tally) 1) "both_bust")
+        ((= (fourth tally) 1) "tie") (t "lose")))
+
+(defun opponent-for-hand (opponent h hands)
+  (let ((split (position #\> opponent)))
+    (cond ((null split) opponent)
+          ((< h (floor hands 2)) (subseq opponent 0 split))
+          (t (subseq opponent (1+ split))))))
+
+(defun run-games-h3 (variant opponent games file &optional (hands 100))
+  (let ((new (not (probe-file file)))
+        (need-to-remove (add-key-monitor)))
+    (with-open-file (out file :direction :output :if-exists :append :if-does-not-exist :create)
+      (when new
+        (format out "variant,opponent,game,hand,mc1,mc2,card3,mstart,ostart,otot,action,failed,mresult,outcome,lesson,decider,habit,n_new,old_habit,u_start,fired~%"))
+      (dotimes (g games)
+        (reset)
+        (sgp-fct (list :cycle-hook 'note-production))
+        (setf *original* (copy-list (all-productions)) *pre-switch* nil)
+        (dotimes (h hands)
+          (setf *fired* nil *model-cards* nil)
+          (when (= h (floor hands 2))
+            (setf *pre-switch* (remove-if-not #'compiled-p (all-productions))))
+          (set-opponent (opponent-for-hand opponent h hands))
+          (let* ((tally (onehit-hands 1))
+                 (d (decider))
+                 (dsym (and (plusp (length d)) (intern (string-upcase d)))))
+            (format out "~a,~a,~d,~d,~a,~a,~a,~a,~a,~a,~a,~a,~a,~a,~a,~a,~d,~d,~d,~a,~{~a~^|~}~%"
+                    variant (opponent-for-hand opponent h hands) (1+ g) (1+ h)
+                    (goal-slot 'mc1) (goal-slot 'mc2) (first *model-cards*)
+                    (goal-slot 'mstart) (goal-slot 'ostart) (goal-slot 'otot)
+                    (if (goal-slot 'mc3) "h" "s")
+                    (if (fired-p 'cant-remember-game) 1 0)
+                    (string-downcase (princ-to-string (goal-slot 'mresult)))
+                    (outcome tally) (lesson) d
+                    (if (and dsym (compiled-p dsym)) 1 0)
+                    (count-if #'compiled-p (all-productions))
+                    (if (and dsym (member dsym *pre-switch*)) 1 0)
+                    (format nil "~,3f" (caar (no-output (spp-fct (list 'start-total :u)))))
+                    (mapcar (lambda (n) (string-downcase (symbol-name n))) (reverse *fired*)))))
+        (force-output out)))
+    (when need-to-remove (remove-key-monitor))
+    file))
+
+(defun show-compiled ()
+  "Print every compiled production with its utility (call after a game)."
+  (dolist (p (all-productions))
+    (when (compiled-p p)
+      (format t "~&~a  u=~,2f~%" p (caar (no-output (spp-fct (list p :u)))))
+      (pp-fct (list p)))))

@@ -1,0 +1,35 @@
+STEP C2 RESULTS: CONTINUE/STOP (QUITTING) WITH CURIOSITY
+Model HC (Model H + Continue/Stop each hand), Stop utility -2 (calibrated beforehand, see
+PREDICTIONS_C2.txt), games capped at 300 hands, 200 games per condition.
+
+Mean hands played (SE about 7); share of games ending before hand 50 in brackets
+                cautious      default       aggressive    reckless
+  no curiosity  170 (0.21)    134 (0.30)    146 (0.21)    257 (0.06)
+  curiosity 6   183 (0.18)    141 (0.25)    160 (0.19)    242 (0.09)
+  curiosity 12  191 (0.12)    174 (0.14)    165 (0.16)    273 (0.02)
+  curiosity 18  217 (0.07)    189 (0.07)    182 (0.13)    267 (0.04)
+
+1. Opponent: the model plays longer against opponents it beats more. Reckless +123 hands
+   over default (z 13; 76% of games reach the 300-hand limit), cautious +36 (z 3.4),
+   aggressive +12 (z 1.2). Continue's utility tracks the win rate.
+2. Curiosity keeps the model playing, in proportion to strength (cautious, default,
+   aggressive pooled; reckless is near the 300 limit):
+     6: +11 hands (z 1.8)    12: +27 (z 4.5)    18: +46 (z 7.8)
+   It acts mainly by preventing early quitting: games ending before hand 50 fall from 30%
+   to 7% against default at strength 18 (z -6.2).
+3. Curiosity fades into boredom: with strength 18 the quit rate per 50 hands starts low
+   (default 0.07 in hands 1-50) and rises to the no-curiosity level (about 0.2) once new
+   rules stop forming; without curiosity it is roughly flat (0.20-0.30).
+   Continue's utility in hands 1-50: default 7.8 (none) -> 8.5 (12) -> 9.3 (18).
+4. Win rates unchanged (0.39-0.41 default, 0.43-0.44 cautious, 0.55-0.56 reckless).
+
+This matches Nagashima's main finding (curiosity increases task continuation) and its
+mechanism (fun from new patterns early, boredom when they run out), now in a card game
+where the model also receives game rewards. Curiosity's effect on persistence is much larger
+than its effect on learning in C1, because quitting is decided early, exactly when new rules
+(and curiosity rewards) are most frequent.
+
+Predictions: P1 met. P2 met (12 and 18; 6 small, z 1.8). P3 met for hands 1-50 (later
+Continue values are from surviving games only, so not comparable). P4 partly met: the rise
+comes after hand ~50, not ~150. P5 met for reckless vs default (+123 vs +55 at strength 18),
+but curiosity 18 has a bigger effect than the cautious-default difference (+36).

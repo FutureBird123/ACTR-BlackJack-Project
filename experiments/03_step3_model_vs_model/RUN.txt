@@ -1,0 +1,65 @@
+STEP 3: MODEL VS MODEL
+======================
+
+Read PREDICTIONS.txt first. It was written before the main Step 3 runs.
+
+What is new
+-----------
+harness/mvm.lisp is a new game file for two players. It does not replace
+play.lisp; use it only for Step 3.
+
+  - Two ACT-R models play each other in the same session. Each sees its own two
+    cards and the other's first card. Both decide in the same 10 s, then both see
+    the full result and learn for 10 s (same timing as the original game).
+  - Each model file starts with (clear-all), which deletes every model, and both
+    files call their model 1-hit-model. So you do NOT load the model files
+    yourself. run-pair reads each file, skips (clear-all), and loads the model
+    under a new name (p1 or p2). The model files are not changed.
+  - A player can also be a fixed rule ("default", "reckless", ...), so a model
+    can be checked against the Step 1 opponents in the new game code.
+
+How to run (in the ACT-R Lisp prompt)
+-------------------------------------
+  (load "onehit.lisp")
+  (load "step3/harness/mvm.lisp")
+  (run-pair '("step3/models/ModelC.lisp" "C") '("step3/models/ModelD.lisp" "D") 500 "CvsD.csv")
+  (run-pair '("step3/models/ModelC.lisp" "C") '("step3/models/ModelC.lisp" "C") 500 "CvsC.csv")
+
+Each player is written '("model file" "label"). Mind the quote mark ' before
+each list. Each run takes about twice as long as a Step 1 run, because two
+models play.
+
+CSV columns (one row per hand)
+------------------------------
+p1, p2            the two labels
+game, hand
+then 12 columns for player 1 (p1_...) and the same 12 for player 2 (p2_...):
+  c1, c2, c3      the player's three cards (c3 used only if it hit)
+  start           two-card total
+  total           final total
+  action          h or s
+  failed          1 if retrieval failed this hand
+  result          win, lose or bust (a tie is "lose")
+  outcome         win, lose, tie or both_bust
+  lesson          the results-* production that fired
+  u_cautious, u_persist   utilities (U models only)
+In Google Sheets: p1_outcome is column M, p1_action is J,
+p2_outcome is column Y, p2_action is V.
+
+Checking in Google Sheets
+-------------------------
+  p1 win rate   =COUNTIF(M:M,"win")/50000
+  p2 win rate   =COUNTIF(Y:Y,"win")/50000
+  p1 hits/game  =COUNTIF(J:J,"h")/500
+  p2 hits/game  =COUNTIF(V:V,"h")/500
+  ties/game     =COUNTIF(M:M,"tie")/500
+
+What you should get (500 games, so allow about +/- 0.006 on win rate)
+--------------------------------------------------------------------
+  CvsD:  C win 0.473, D win 0.439   hits C 53.0, D 44.0   ties 6.7 per game
+  CvsC:  both seats about 0.454     hits about 53.7       ties 6.9 per game
+
+Analysis scripts
+----------------
+python analysis/step3.py <folder>         full round robin (needs the <A>vs<B>.csv files)
+python analysis/side_stats.py file.csv    one file: both players' numbers

@@ -1,0 +1,36 @@
+PHASE 3 RESULTS: OPPONENT SWITCH AT HAND 201 (200 games x 400 hands per condition)
+
+Adaptation = change in hit rate at totals 12-16 from hands 101-200 to hands 301-400, in the
+direction of the new opponent (per-game, SE in brackets). The no-switch controls barely
+drift over the same hands (within 0.03).
+
+                cautious>reckless   reckless>cautious   gap to control at 301-400
+  H_nc (no habits)   +0.004 (0.007)     +0.001 (0.007)        0.13 / 0.11
+  H                  +0.007 (0.007)     +0.029 (0.008)        0.20 / 0.11
+  H_alpha0.5         +0.035 (0.010)     +0.050 (0.010)        0.12 / 0.13
+  Size of the change needed (control minus pre-switch level): about 0.10-0.22
+
+  H_alpha0.5 minus H_nc: +0.031 (z 2.6) and +0.048 (z 3.9)
+  H minus H_nc:          +0.002 (z 0.2) and +0.028 (z 2.8)
+
+1. Memory alone does not re-adapt: H_nc's play at 12-16 does not change in 200 hands
+   after the switch.
+2. Habits do NOT slow re-adaptation; they are the only part that adapts. The more habits
+   (alpha .5), the more adaptation. Still, even the best model closes only a small part
+   of the gap.
+3. Why: a compiled rule's utility keeps tracking its rewards, so when the opponent
+   changes, rules whose action now loses lose utility and the competing rule for the same
+   total (or the memory search) takes over. ACT-R habits are automatic but stay
+   sensitive to outcomes; the slow part is declarative memory.
+4. The predicted utility mechanism was right: start-total's utility falls after
+   reckless>cautious (H: 9.8 -> 6.9) and rises after cautious>reckless (7.5 -> 9.6);
+   habit share rises after reckless>cautious (H: 0.23 -> 0.32 -> 0.40) and dips after
+   cautious>reckless (0.25 -> 0.22, back to 0.30 by the end).
+5. Cost of the switch in same-card wins (switched minus control, hands 201-400):
+   H_nc -0.001 / -0.014, H -0.009 / -0.013, H_alpha0.5 -0.002 / -0.011 (SE 0.005-0.008):
+   no extra cost from habits.
+
+Predictions: P1 not met, reversed (habits speed re-adaptation). P2 mechanism met (utility
+and habit-share changes as predicted), but its consequence did not follow (more habit use
+after reckless>cautious went with MORE adaptation, not less). P3 met (rules that existed
+at the switch changed their hit rate at 12-16 by 0.03-0.09). P4 not met (no extra cost).

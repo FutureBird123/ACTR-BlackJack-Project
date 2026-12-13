@@ -1,0 +1,25 @@
+STEP C1 PREDICTIONS  (written 12 December 2026, before the main runs)
+
+Question: what does Nagashima's curiosity reward do to Model H's learning, before any
+quitting (Continue/Stop) is added?
+
+Mechanism (curiosity.lisp): each time compilation creates a NEW rule ("total 20 -> s"),
+ACT-R triggers a reward of strength R. It reaches the productions fired since the last
+reward: start-total (memory search) and remember-total. It does not reach habits (habits
+never retrieve, so they never create new rules). Re-created rules give no reward.
+Run before writing this: two 300-hand games at R = 12 against default: 10 and 14 curiosity
+rewards, exactly one per new rule, mostly in the first ~120 hands.
+
+Design: Model H with R = none (plain H), 6, 12, 18; against cautious, default, aggressive,
+reckless; 200 games x 300 hands. (Decisions: game rewards kept; :egs 1 as in Model H.)
+
+P1  Curiosity is front-loaded: about 15 rewards per game at every R (the number of new
+    rules does not depend much on R), over 80% of them in hands 1-150.
+P2  Curiosity strengthens the memory route while new rules are being found: start-total's
+    utility is higher than in plain H during hands 1-100, increasing with R.
+P3  Because start-total competes with the habits, habit share in hands 91-100 is LOWER with
+    curiosity, more so at higher R. Later (hands 291-300) the difference shrinks, because
+    re-created habits inherit start-total's higher utility (an uncertain prediction).
+P4  Win rate (same-card measure, late hands): within 0.01 of plain H at every R and
+    opponent. Curiosity changes how the model decides (memory vs habit), not what it
+    learns, since its lessons are unchanged.

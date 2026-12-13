@@ -1,0 +1,35 @@
+STEP C2 PREDICTIONS  (written 12 December 2026, before any C2 runs)
+
+Model HC = Model H + Nagashima's Continue/Stop at the start of every hand (continue starts
+at utility 10, as in Nagashima's code). Stop ends the game. Maximum game length 300 hands
+(the "time limit"). Continue receives the first reward after it fires: the curiosity reward
+if a new rule forms in that hand, otherwise the game reward (win 30 / loss 10, about 10 s
+later, so about 20 / 0 after ACT-R's time discount).
+
+CALIBRATION RULE (decided before the pilot): Nagashima's Stop utility (5) was set for his
+reward scale. On ours, Continue settles near 20 x win rate (about 8 against default), so
+the gap to Stop decides how fast the model quits. Pilot: plain HC (no curiosity) against
+default, 30 games, Stop utility 5, 3, 2 and 1. Use the value whose median game length is
+closest to 150 hands, then keep it fixed for every condition.
+
+Main design: HC with curiosity none, 6, 12, 18, against all four opponents, 200 games.
+
+P1  Opponent effect: games last longer against opponents the model beats more (reckless
+    longest, then cautious, then default and aggressive), because Continue's utility
+    tracks the win rate.
+P2  Curiosity effect: higher curiosity -> fewer early quits (games ending before hand 50)
+    and longer games, mostly at 12 and 18 (C1: strength 6 is no better than a normal hand).
+P3  The curiosity effect is front-loaded: Continue's utility is raised during hands 1-100
+    with curiosity 12/18 and converges to plain HC's level later.
+P4  Boredom: in long games, the quit rate per hand rises after hand ~150 with curiosity
+    (when new rules stop forming, Continue loses its curiosity boost), but not without.
+P5  Opponent effect is larger than the curiosity effect (C1: curiosity is ~15 rewards
+    against ~300 game rewards).
+
+CALIBRATION ADDENDUM (after the first pilot, before any main run)
+Pilot (30 games, default, no curiosity): median hands played 4 / 10 / 14 / 34 for Stop
+utility 5 / 3 / 2 / 1; every game ended by quitting, 70-100% before hand 50. The model
+quits much faster than expected: losing streaks pull Continue's utility down (alpha .2), and
+quitting is final. No value in the grid came near 150, so the grid is extended downward in
+steps of 1 (0, -1, -2, -3), same rule: pick the median closest to 150.
+CHOSEN: Stop utility -2 (median 140 hands; 20% quit before hand 50; 30% reach 300).

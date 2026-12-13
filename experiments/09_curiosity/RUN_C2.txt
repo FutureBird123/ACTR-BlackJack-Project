@@ -1,0 +1,23 @@
+STEP C2 -- HOW TO RUN IT YOURSELF  (fresh Lisp session)
+Files: harness/curiosity.lisp + harness/play-c2.lisp (same folder), models/ModelHC.lisp.
+Last two arguments of run-games-c2: curiosity (nil, 6, 12, 18) and Stop's utility (-2).
+
+  (load ".../onehit.lisp")
+  (load ".../curiosity/harness/play-c2.lisp")
+  (fboundp 'run-games-c2)
+  (load ".../curiosity/models/ModelHC.lisp")
+  (run-games-c2 "HC" "default" 50 "HCvsDefault.csv" 300 nil -2)
+  (run-games-c2 "HC_c18" "default" 50 "HC_c18vsDefault.csv" 300 18 -2)
+
+Games now have different lengths. New columns: W quit (1 on the hand where Stop fired;
+that hand is not played), X u_continue, Y fired.
+
+Checks in Sheets (each file):
+  games that quit:              =SUM(W:W)                        (out of 50)
+  mean hands played: add column Z: =IF(W2=1, D2-1, IF(D2=300, 300, ""))
+                     then        =AVERAGE(Z:Z)
+     expected: HC about 134, HC_c18 about 189 (default), give or take about 30 with 50 games
+  quit before hand 50:          =COUNTIFS(W:W,1,D:D,"<=50")/50
+     expected: HC about 0.30, HC_c18 about 0.07 (+-0.12)
+  Continue utility, hands 1-50: =AVERAGEIFS(X:X,D:D,"<=50",W:W,0)
+     expected: HC about 7.8, HC_c18 about 9.3

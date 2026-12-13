@@ -1,0 +1,25 @@
+STEP C1 RESULTS: CURIOSITY REWARD IN MODEL H (200 games x 300 hands per condition)
+
+1. The mechanism works as designed: one curiosity reward per new rule, about 15 per game
+   (14.8-16.9) at every strength, 81-84% of them in hands 1-150. Novelty runs out by itself.
+2. Curiosity raises the memory-search rule's utility (start-total) early in the game, in
+   proportion to strength (hands 1-100, pooled over opponents):
+     strength 6: -0.10 (z -1.5)   12: +0.54 (z 7.9)   18: +1.26 (z 18.2)
+   Why 6 does nothing: in a hand where a new rule forms, the curiosity reward REPLACES that
+   hand's game reward for start-total and remember-total (ACT-R gives each production only
+   the first reward after it fires). A normal hand is worth about 7-10 to start-total
+   (win 30 / loss 10, minus ~10 s), so a curiosity reward of 6 is no better than playing.
+3. Habits are slightly delayed: habit share in hands 51-150 -1.1 points at 12 and 18
+   (z -3.5, -3.2); by hands 201-300 the difference is under 1 point.
+4. No effect on play quality: same-card win, late hands, within +-0.002 of plain H at every
+   strength (z within +-0.6). Hit rates at 12-16 move by up to 0.03 but with no consistent
+   pattern across strengths (12 lower, 18 unchanged): treat as noise.
+
+Main point: in Blackjack the curiosity signal is small next to the game's own rewards:
+~15 curiosity rewards against 300 game rewards per game. In Nagashima's maze, curiosity
+was almost the only reward, so it drove behaviour.
+Implication for Step C2 (Continue/Stop): with a reward every hand, continuing will be
+driven mainly by winning; curiosity can matter only early in the game, when new rules form.
+
+Predictions: P1 met. P2 met for 12 and 18, not 6. P3 met early (small), and the late
+difference shrank as predicted. P4 met.

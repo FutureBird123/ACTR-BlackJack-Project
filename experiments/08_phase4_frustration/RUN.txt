@@ -1,0 +1,20 @@
+PHASE 4 -- HOW TO RUN IT YOURSELF
+Harness: harness/play-h4.lisp. Function: run-games-h4, with two extra arguments at the end:
+  emotion  nil (none), :egs, :ans or :alpha     gain  5
+All emotion runs use the normal ModelH.lisp; the harness changes the parameter each hand.
+
+  (load ".../onehit.lisp")
+  (load ".../phase4/harness/play-h4.lisp")
+  (load ".../phase4/models/ModelH.lisp")
+  (run-games-h4 "H_alpha" "cautious>reckless" 50 "H_alphavsCautiousToReckless.csv" 400 :alpha 5)
+  (load ".../phase4/models/ModelH_alpha0.26.lisp")
+  (run-games-h4 "H_alpha0.26" "cautious>reckless" 50 "H_alpha0.26vsCautiousToReckless.csv" 400 nil 5)
+
+New columns: V frustration, W param (value used for the next hand), X fired.
+Checks in Sheets:
+  mean frustration, hands 201-250:  =AVERAGEIFS(V:V,D:D,">200",D:D,"<=250")
+     reckless>cautious about 0.10; cautious>reckless about 0.035
+  mean learning rate used:          =AVERAGE(W:W)      about 0.26
+  adaptation: same formulas as Phase 3 RUN.txt (hit rate at 12-16, hands 101-200 vs 301-400).
+  Expected with 50 games (+-0.03): H_alpha about +0.03, fixed .26 about +0.01 to +0.03.
+  With 50 games you will NOT be able to separate the two; that needed 600 games.

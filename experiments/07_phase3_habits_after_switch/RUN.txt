@@ -1,0 +1,21 @@
+PHASE 3 -- HOW TO RUN IT YOURSELF
+Harness: harness/play-h3.lisp (play-h.lisp plus old_habit and u_start columns).
+Function: run-games-h3 (same arguments as run-games-h). Games are 400 hands; with a schedule
+like "cautious>reckless" the opponent changes at hand 201.
+
+  (load ".../onehit.lisp")
+  (load ".../phase3/harness/play-h3.lisp")
+  (load ".../phase3/models/ModelH_nc.lisp")
+  (run-games-h3 "H_nc" "reckless>cautious" 50 "H_ncvsRecklessToCautious.csv" 400)
+  (load ".../phase3/models/ModelH_alpha0.5.lisp")
+  (run-games-h3 "H_alpha0.5" "reckless>cautious" 50 "H_alpha0.5vsRecklessToCautious.csv" 400)
+
+New columns (Sheets letters): S old_habit, T u_start, U fired.
+
+Sheets check (adaptation, hit rate at 12-16, hands 101-200 vs 301-400):
+  before: =COUNTIFS(D:D,">100",D:D,"<=200",H:H,">=12",H:H,"<=16",K:K,"h")/COUNTIFS(D:D,">100",D:D,"<=200",H:H,">=12",H:H,"<=16")
+  after:  =COUNTIFS(D:D,">300",H:H,">=12",H:H,"<=16",K:K,"h")/COUNTIFS(D:D,">300",H:H,">=12",H:H,"<=16")
+  For reckless>cautious, adaptation = after - before (should hit MORE against cautious).
+Expected with 50 games (about +-0.03): H_nc about 0.00; H_alpha0.5 about +0.05.
+u_start at the switch and later: =AVERAGEIFS(T:T,D:D,200) and =AVERAGEIFS(T:T,D:D,220)
+  reckless>cautious: falls from about 8.8 to 6.1 (H_alpha0.5).

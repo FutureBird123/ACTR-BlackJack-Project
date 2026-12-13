@@ -1,0 +1,22 @@
+STEP C3 -- HOW TO RUN IT YOURSELF  (fresh Lisp session; same harness files as C2)
+New models: models/ModelH2C.lisp (H2 + Continue/Stop), models/ModelHC_nc.lisp (no compilation).
+play-c2.lisp was updated (it now also finds H2's rule names): use the copy in this zip.
+
+Part A check (levels):
+  (load ".../onehit.lisp")
+  (load ".../curiosity/harness/play-c2.lisp")
+  (load ".../curiosity/models/ModelH2C.lisp")
+  (run-games-c2 "H2C" "cautious" 50 "H2CvsCautious.csv" 300 nil -2)
+  (run-games-c2 "H2C_c18" "cautious" 50 "H2C_c18vsCautious.csv" 300 18 -2)
+  (load ".../curiosity/models/ModelHC_nc.lisp")
+  (run-games-c2 "HC_nc_c18" "default" 50 "HC_nc_c18vsDefault.csv" 300 18 -2)
+Checks (helper column Z as in C2):
+  mean hands =AVERAGE(Z:Z): H2C cautious about 146, H2C_c18 cautious about 228 (+-30)
+  curiosity rewards =SUM(U:U): H2C_c18 about 13 per 100 hands played; HC_nc_c18 exactly 0
+  exact check =SUM(W:W)+COUNTIFS(D:D,300,W:W,0) = 50
+
+Part B2 check (switch with quitting, 400-hand cap):
+  (load ".../curiosity/models/ModelHC.lisp")
+  (run-games-c2 "HC" "reckless>cautious" 50 "B2_HC.csv" 400 nil -2)
+  quits in hands 151-200: =COUNTIFS(W:W,1,D:D,">150",D:D,"<=200")   (few, about 2-4)
+  quits in hands 201-250: =COUNTIFS(W:W,1,D:D,">200",D:D,"<=250")   (clearly more, about 7-9)

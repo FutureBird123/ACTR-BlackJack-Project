@@ -1,0 +1,22 @@
+MODEL C+ ("would I have won anyway?")
+=====================================
+models/ModelCplus.lisp = Model C plus two lines in results-should-hit-win:
+     - oresult  bust      the opponent did not bust
+     >= otot    =c4       the opponent's total was at least my two-card total
+So "hit and won" is stored as "h" only when staying would have lost.
+
+Run with the Step 2 play.lisp (included here as harness/play.lisp):
+  (load "onehit.lisp")
+  (load "cplus/harness/play.lisp")
+  (load "cplus/models/ModelCplus.lisp")
+  (run-games "C+" "reckless" 500 "CplusvsReckless.csv")
+  (run-games "C+" "cautious" 500 "CplusvsCautious.csv")
+
+What you should get (500 games, +/- 0.005 on win rate):
+  CplusvsReckless   win 0.548   hits 40.7   "hit and won" lessons 5.9 per game
+  CplusvsCautious   win 0.417   hits 54.2   "hit and won" lessons 13.7 per game
+Sheets: lessons per game =COUNTIF(O:O,"results-should-hit-win")/500
+
+Check that every stored "hit and won" lesson was needed: add
+  R1 stay_would_win, R2: =ARRAYFORMULA(IF(J2:J="","",IF((J2:J>21)+(H2:H>J2:J),1,0)))
+  =COUNTIFS(O:O,"results-should-hit-win",R:R,1)   should be 0
